@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: student-db-sts
+spec:
+  serviceName: student-db-svc
+  replicas: 1
+  selector:
+    matchExpressions:
+      - {key: app, operator: In, values: [student-app-db]}
+  template:
+    metadata:
+      labels:
+        app: student-app-db
+    spec:
+      containers:
+        - name: student-db-container
+          image: mariadb:10.11
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: DB_NAME
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          readinessProbe:
+            exec:
+              command:
+                - healthcheck.sh
+                - --connect
+                - --innodb_initialized
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - name: student-db-vol
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: student-db-vol
+          persistentVolumeClaim:
+            claimName: student-db-pvc

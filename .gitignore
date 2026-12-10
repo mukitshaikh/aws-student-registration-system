@@ -25,3 +25,56 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.kube/
+.ssh/
+*.pem
+*.key
+*.p12
+*.jks
+credentials
+secrets.yaml
+secret.yaml
+secret.yml
+secrets.yml
+
+# Backup files
+*.backup
+*.bak
+*.backup.*
+*.swp
+*~
+
+# Java and Maven
+target/
+*.jar
+*.class
+
+# Node.js
+node_modules/
+dist/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Monitoring generated files
+rendered-monitoring.yaml
+
+# Installation scripts
+get_helm.sh
+
+# IDE and system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+/aws/
