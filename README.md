@@ -343,3 +343,52 @@ Closing WSL or shutting down the laptop does not stop AWS resources. EKS, EC2, E
 [GitHub](https://github.com/mukitshaikh) · [LinkedIn](https://www.linkedin.com/in/shaikhabdulmukit/)
 
 Application source adapted from [CDEC-studentapp](https://github.com/jambhulkarcloudblitz-alt/CDEC-studentapp). This portfolio focuses on the AWS infrastructure, Kubernetes deployment, scaling and monitoring implementation. Upstream redistribution permission has not been verified; preserve applicable attribution and licensing requirements.
+
+---
+
+## HPA Autoscaling & Performance Monitoring
+
+Kubernetes automatically scales backend pods based on CPU utilization.
+
+| Configuration | Value |
+|---|---|
+| Minimum replicas | 2 |
+| Maximum replicas | 5 |
+| CPU threshold | 50% |
+| EKS worker nodes | 2 |
+| Observed container restarts | 0 |
+
+### Autoscaling Workflow
+
+```mermaid
+flowchart TD
+    A[Generate Traffic] --> B[CPU Usage Increases]
+    B --> C[Metrics Server]
+    C --> D[Horizontal Pod Autoscaler]
+    D --> E[Scale from 2 to 5 Pods]
+    E --> F[Stop Load Generator]
+    F --> G[CPU Usage Decreases]
+    G --> H[Scale Back to 2 Pods]
+
+    style A fill:#2563eb,color:#fff
+    style E fill:#ea580c,color:#fff
+    style H fill:#16a34a,color:#fff
+```
+
+### Grafana - Live Autoscaling Results
+
+![HPA Autoscaling](screenshots/eks/06-hpa-autoscaling.png)
+
+**Demonstration results:**
+
+- Successfully scaled backend from 2 to 5 pods.
+- Automatically returned to 2 replicas after load removal.
+- Both EKS worker nodes remained ready.
+- MariaDB remained available.
+- Zero container restarts observed.
+- CPU utilization decreased after stopping traffic.
+- Historical performance metrics retained in Prometheus.
+
+This demonstrates dynamic autoscaling, resource optimization,
+application availability and real-time infrastructure monitoring.
+
